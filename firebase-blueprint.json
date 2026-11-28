@@ -1,0 +1,336 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Per-user portfolio preferences and currency exchange rates relative to TWD.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "baseCurrency": {
+          "type": "string",
+          "enum": ["TWD"]
+        },
+        "fxRates": {
+          "type": "object",
+          "description": "Map of currency code (USD, JPY, EUR, HKD) to TWD rate."
+        },
+        "lastPriceSyncAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "baseCurrency", "fxRates", "lastPriceSyncAt", "createdAt", "updatedAt"]
+    },
+    "StockHolding": {
+      "title": "StockHolding",
+      "description": "Individual stock or ETF position with cost basis and live price.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "symbol": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "market": {
+          "type": "string",
+          "enum": ["TW", "US", "OTHER"]
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["TWD", "USD", "JPY", "EUR", "HKD"]
+        },
+        "shares": {
+          "type": "number"
+        },
+        "avgCost": {
+          "type": "number"
+        },
+        "currentPrice": {
+          "type": "number"
+        },
+        "priceSource": {
+          "type": "string",
+          "enum": ["auto", "manual"]
+        },
+        "priceUpdatedAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "symbol",
+        "name",
+        "market",
+        "currency",
+        "shares",
+        "avgCost",
+        "currentPrice",
+        "priceSource",
+        "priceUpdatedAt",
+        "note",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FundHolding": {
+      "title": "FundHolding",
+      "description": "Mutual fund position with NAV tracking and linked top constituent stock holdings.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "code": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["TWD", "USD", "JPY", "EUR", "HKD"]
+        },
+        "units": {
+          "type": "number"
+        },
+        "avgNav": {
+          "type": "number"
+        },
+        "currentNav": {
+          "type": "number"
+        },
+        "navDate": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "navSource": {
+          "type": "string",
+          "enum": ["auto", "manual"]
+        },
+        "constituents": {
+          "type": "array",
+          "description": "Bounded list (max 20) of top stock holdings with ticker, name, and weightPercent."
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "name",
+        "code",
+        "category",
+        "currency",
+        "units",
+        "avgNav",
+        "currentNav",
+        "navDate",
+        "navSource",
+        "constituents",
+        "note",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CashAccount": {
+      "title": "CashAccount",
+      "description": "Manually updated cash or bank balance in TWD or foreign currency.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "accountType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["TWD", "USD", "JPY", "EUR", "HKD"]
+        },
+        "balance": {
+          "type": "number"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "name",
+        "accountType",
+        "currency",
+        "balance",
+        "note",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DailySnapshot": {
+      "title": "DailySnapshot",
+      "description": "Daily recorded portfolio net worth snapshot in TWD.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "totalTwd": {
+          "type": "number"
+        },
+        "stocksTwd": {
+          "type": "number"
+        },
+        "fundsTwd": {
+          "type": "number"
+        },
+        "cashTwd": {
+          "type": "number"
+        },
+        "totalCostTwd": {
+          "type": "number"
+        },
+        "unrealizedPnlTwd": {
+          "type": "number"
+        },
+        "returnRate": {
+          "type": "number"
+        },
+        "usdTwdRate": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "date",
+        "totalTwd",
+        "stocksTwd",
+        "fundsTwd",
+        "cashTwd",
+        "totalCostTwd",
+        "unrealizedPnlTwd",
+        "returnRate",
+        "usdTwdRate",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Root user document storing preferences and TWD FX rates."
+    },
+    "/users/{userId}/stocks/{stockId}": {
+      "schema": { "$ref": "#/entities/StockHolding" },
+      "description": "User's individual stock and ETF positions."
+    },
+    "/users/{userId}/funds/{fundId}": {
+      "schema": { "$ref": "#/entities/FundHolding" },
+      "description": "User's mutual fund holdings with linked top constituent stocks."
+    },
+    "/users/{userId}/cashAccounts/{accountId}": {
+      "schema": { "$ref": "#/entities/CashAccount" },
+      "description": "User's manually tracked cash and bank accounts."
+    },
+    "/users/{userId}/dailySnapshots/{dateKey}": {
+      "schema": { "$ref": "#/entities/DailySnapshot" },
+      "description": "Daily net worth snapshots indexed by YYYY-MM-DD."
+    }
+  }
+}

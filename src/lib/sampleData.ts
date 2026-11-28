@@ -1,0 +1,157 @@
+import type { CashAccount, FundHolding, StockHolding } from '../types/portfolio';
+import { getTodayDateKey } from './portfolioMath';
+
+export function buildSamplePortfolio(uid: string): {
+  stocks: Omit<StockHolding, 'id'>[];
+  funds: Omit<FundHolding, 'id'>[];
+  cashAccounts: Omit<CashAccount, 'id'>[];
+} {
+  const today = getTodayDateKey();
+  const nowIso = new Date().toISOString();
+
+  return {
+    stocks: [
+      {
+        uid,
+        symbol: '2330.TW',
+        name: '台積電',
+        market: 'TW',
+        currency: 'TWD',
+        shares: 650,
+        avgCost: 785,
+        currentPrice: 1030,
+        priceSource: 'manual',
+        priceUpdatedAt: nowIso,
+        note: '核心長期持有部位',
+      },
+      {
+        uid,
+        symbol: '0050.TW',
+        name: '元大台灣50',
+        market: 'TW',
+        currency: 'TWD',
+        shares: 2000,
+        avgCost: 152.4,
+        currentPrice: 192.5,
+        priceSource: 'manual',
+        priceUpdatedAt: nowIso,
+        note: '定期定額大盤市值型 ETF',
+      },
+      {
+        uid,
+        symbol: 'NVDA',
+        name: 'NVIDIA',
+        market: 'US',
+        currency: 'USD',
+        shares: 45,
+        avgCost: 98.5,
+        currentPrice: 138.2,
+        priceSource: 'manual',
+        priceUpdatedAt: nowIso,
+        note: 'AI 算力核心美股',
+      },
+      {
+        uid,
+        symbol: 'VOO',
+        name: 'Vanguard S&P 500 ETF',
+        market: 'US',
+        currency: 'USD',
+        shares: 18,
+        avgCost: 468.0,
+        currentPrice: 545.6,
+        priceSource: 'manual',
+        priceUpdatedAt: nowIso,
+        note: '美股大盤指數核心配置',
+      },
+    ],
+    funds: [
+      {
+        uid,
+        name: '安聯台灣科技基金',
+        code: 'ALLIANZ-TW-TECH',
+        category: '台股科技',
+        currency: 'TWD',
+        units: 2450.5,
+        avgNav: 168.4,
+        currentNav: 214.6,
+        navDate: today,
+        navSource: 'manual',
+        constituents: [
+          { ticker: '2330.TW', name: '台積電', weightPercent: 9.8 },
+          { ticker: '2454.TW', name: '聯發科', weightPercent: 6.4 },
+          { ticker: '3661.TW', name: '世芯-KY', weightPercent: 5.2 },
+          { ticker: '2382.TW', name: '廣達', weightPercent: 4.9 },
+          { ticker: '2308.TW', name: '台達電', weightPercent: 4.5 },
+          { ticker: '3017.TW', name: '奇鋐', weightPercent: 4.1 },
+        ],
+        note: '月定期定額扣款',
+      },
+      {
+        uid,
+        name: '野村優質基金',
+        code: 'NOMURA-TW-GROWTH',
+        category: '台股一般型',
+        currency: 'TWD',
+        units: 2800,
+        avgNav: 132.0,
+        currentNav: 158.2,
+        navDate: today,
+        navSource: 'manual',
+        constituents: [
+          { ticker: '2330.TW', name: '台積電', weightPercent: 9.5 },
+          { ticker: '2317.TW', name: '鴻海', weightPercent: 5.8 },
+          { ticker: '2454.TW', name: '聯發科', weightPercent: 5.4 },
+          { ticker: '2345.TW', name: '智邦', weightPercent: 4.8 },
+          { ticker: '6669.TW', name: '緯穎', weightPercent: 4.2 },
+        ],
+        note: '長線成長主動型基金',
+      },
+      {
+        uid,
+        name: '摩根美國科技基金(美元)',
+        code: 'JPM-US-TECH-USD',
+        category: '美股科技',
+        currency: 'USD',
+        units: 120.4,
+        avgNav: 74.2,
+        currentNav: 88.5,
+        navDate: today,
+        navSource: 'manual',
+        constituents: [
+          { ticker: 'NVDA', name: 'NVIDIA', weightPercent: 9.2 },
+          { ticker: 'MSFT', name: 'Microsoft', weightPercent: 7.4 },
+          { ticker: 'META', name: 'Meta Platforms', weightPercent: 6.1 },
+          { ticker: 'AMZN', name: 'Amazon', weightPercent: 5.6 },
+          { ticker: 'AVGO', name: 'Broadcom', weightPercent: 4.9 },
+        ],
+        note: '美元計價境外基金',
+      },
+    ],
+    cashAccounts: [
+      {
+        uid,
+        name: '國泰世華台幣交割戶',
+        accountType: '交割戶',
+        currency: 'TWD',
+        balance: 285000,
+        note: '逢低加碼備用金',
+      },
+      {
+        uid,
+        name: 'Richart 台幣高利活存',
+        accountType: '活存',
+        currency: 'TWD',
+        balance: 320000,
+        note: '緊急預備金',
+      },
+      {
+        uid,
+        name: '玉山外幣美元活存',
+        accountType: '外幣活存',
+        currency: 'USD',
+        balance: 5800,
+        note: '美股複委託／境外基金扣款用',
+      },
+    ],
+  };
+}

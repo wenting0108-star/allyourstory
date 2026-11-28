@@ -1,0 +1,6 @@
+{
+  "name": "澄盈淨值",
+  "description": "個人股票、基金連動持股與多幣別現金資產管理儀表板，支援每日一鍵更新股價與基金淨值及雲端同步。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
